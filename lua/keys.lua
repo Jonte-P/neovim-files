@@ -6,7 +6,7 @@ vim.keymap.set('n', '<leader>r', ':CompilerOpen<CR>', { noremap = true, silent =
 vim.keymap.set('n', '<leader>rf', ':CompilerToggleResults<CR>', { noremap = true, silent = false })
 
 -- Clear search highlight and register
-map('n', '<leader>/', function()
+map('n', '<Space>/', function()
   vim.cmd('nohlsearch')
   vim.fn.setreg('/', '')
 end, { noremap = true, silent = true, desc = 'Clear search highlight and register' })
