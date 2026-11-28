@@ -4,6 +4,13 @@ local opts = { noremap = true, silent = true }
 vim.keymap.set('n', "<Leader>t", [[:NvimTreeToggle<CR>]], {})
 vim.keymap.set('n', '<leader>r', ':CompilerOpen<CR>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>rf', ':CompilerToggleResults<CR>', { noremap = true, silent = false })
+
+-- Clear search highlight and register
+map('n', '<leader>/', function()
+  vim.cmd('nohlsearch')
+  vim.fn.setreg('/', '')
+end, { noremap = true, silent = true, desc = 'Clear search highlight and register' })
+
 -- Barbar keys
 map('n', '<A-,>', '<Cmd>BufferPrevious<CR>', opts)
 map('n', '<A-.>', '<Cmd>BufferNext<CR>', opts)
@@ -33,3 +40,4 @@ map('n', '<Space>bn', '<Cmd>BufferOrderByName<CR>', opts)
 map('n', '<Space>bd', '<Cmd>BufferOrderByDirectory<CR>', opts)
 map('n', '<Space>bl', '<Cmd>BufferOrderByLanguage<CR>', opts)
 map('n', '<Space>bw', '<Cmd>BufferOrderByWindowNumber<CR>', opts)
+
